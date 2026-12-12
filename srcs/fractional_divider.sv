@@ -27,10 +27,8 @@ module fractional_divider #(
     wire [WIDTH:0] trial = {remainder_reg, 1'b0};
     wire quotient_bit = trial >= {1'b0, divisor_reg};
     // The remainder invariant guarantees the result fits in WIDTH bits.
-    wire [WIDTH-1:0] next_remainder = WIDTH'(quotient_bit
-        ? trial - {1'b0, divisor_reg} : trial);
-    wire [FRAC_BITS-1:0] next_quotient =
-        (partial_quotient << 1) | FRAC_BITS'(quotient_bit);
+    wire [WIDTH-1:0] next_remainder = WIDTH'(quotient_bit ? trial - {1'b0, divisor_reg} : trial);
+    wire [FRAC_BITS-1:0] next_quotient = (partial_quotient << 1) | FRAC_BITS'(quotient_bit);
 
     assign input_ready = !busy && !reset;
 
